@@ -10,6 +10,13 @@ describe("gk-button", () => {
     expect(el.getAttribute("variant")).toBe("primary");
   });
 
+  it("host.focus() focuses the inner button", async () => {
+    const el = await fixture<GkButton>(html`<gk-button>Save</gk-button>`);
+    el.focus();
+    const inner = el.shadowRoot?.querySelector("[part='base']");
+    expect(el.shadowRoot?.activeElement).toBe(inner);
+  });
+
   it("does not notify host click listeners when disabled", async () => {
     const el = await fixture<GkButton>(html`<gk-button disabled>Save</gk-button>`);
     const spy = vi.fn();

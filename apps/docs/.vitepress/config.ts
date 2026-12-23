@@ -48,7 +48,17 @@ export default defineConfig({
           },
           {
             text: "General",
-            items: [{ text: "Button", link: "/components/button" }],
+            items: [
+              { text: "Button", link: "/components/button" },
+              { text: "Divider", link: "/components/divider" },
+            ],
+          },
+          {
+            text: "Layout",
+            items: [
+              { text: "Space", link: "/components/space" },
+              { text: "Grid", link: "/components/grid" },
+            ],
           },
           {
             text: "Data Entry",
@@ -59,7 +69,9 @@ export default defineConfig({
               { text: "Checkbox", link: "/components/checkbox" },
               { text: "Radio", link: "/components/radio" },
               { text: "Select", link: "/components/select" },
+              { text: "Textarea", link: "/components/textarea" },
               { text: "InputNumber", link: "/components/input-number" },
+              { text: "Slider", link: "/components/slider" },
               { text: "Rate", link: "/components/rate" },
               { text: "Cascader", link: "/components/cascader" },
               { text: "Upload", link: "/components/upload" },
@@ -78,6 +90,11 @@ export default defineConfig({
               { text: "Badge", link: "/components/badge" },
               { text: "Empty", link: "/components/empty" },
               { text: "Skeleton", link: "/components/skeleton" },
+              { text: "Collapse", link: "/components/collapse" },
+              { text: "Table", link: "/components/table" },
+              { text: "Descriptions", link: "/components/descriptions" },
+              { text: "Timeline", link: "/components/timeline" },
+              { text: "Tree", link: "/components/tree" },
               { text: "Progress", link: "/components/progress" },
             ],
           },
@@ -88,6 +105,7 @@ export default defineConfig({
               { text: "Steps", link: "/components/steps" },
               { text: "Tabs", link: "/components/tabs" },
               { text: "Pagination", link: "/components/pagination" },
+              { text: "Menu", link: "/components/menu" },
             ],
           },
           {
@@ -95,10 +113,12 @@ export default defineConfig({
             items: [
               { text: "Alert", link: "/components/alert" },
               { text: "Message", link: "/components/message" },
+              { text: "Notification", link: "/components/notification" },
               { text: "Spin", link: "/components/spin" },
               { text: "Result", link: "/components/result" },
               { text: "Modal", link: "/components/modal" },
               { text: "Tooltip", link: "/components/tooltip" },
+              { text: "Popover", link: "/components/popover" },
               { text: "Popconfirm", link: "/components/popconfirm" },
               { text: "Drawer", link: "/components/drawer" },
             ],
@@ -136,7 +156,17 @@ export default defineConfig({
           },
           {
             text: "通用",
-            items: [{ text: "Button 按鈕", link: "/zh-TW/components/button" }],
+            items: [
+              { text: "Button 按鈕", link: "/zh-TW/components/button" },
+              { text: "Divider 分隔線", link: "/zh-TW/components/divider" },
+            ],
+          },
+          {
+            text: "版面",
+            items: [
+              { text: "Space 間距", link: "/zh-TW/components/space" },
+              { text: "Grid 柵格", link: "/zh-TW/components/grid" },
+            ],
           },
           {
             text: "資料輸入",
@@ -147,7 +177,9 @@ export default defineConfig({
               { text: "Checkbox 核取方塊", link: "/zh-TW/components/checkbox" },
               { text: "Radio 單選", link: "/zh-TW/components/radio" },
               { text: "Select 選擇器", link: "/zh-TW/components/select" },
+              { text: "Textarea 多行輸入", link: "/zh-TW/components/textarea" },
               { text: "InputNumber 數字輸入", link: "/zh-TW/components/input-number" },
+              { text: "Slider 滑桿", link: "/zh-TW/components/slider" },
               { text: "Rate 評分", link: "/zh-TW/components/rate" },
               { text: "Cascader 級聯選擇", link: "/zh-TW/components/cascader" },
               { text: "Upload 上傳", link: "/zh-TW/components/upload" },
@@ -166,6 +198,11 @@ export default defineConfig({
               { text: "Badge 徽章", link: "/zh-TW/components/badge" },
               { text: "Empty 空狀態", link: "/zh-TW/components/empty" },
               { text: "Skeleton 骨架屏", link: "/zh-TW/components/skeleton" },
+              { text: "Collapse 摺疊面板", link: "/zh-TW/components/collapse" },
+              { text: "Table 表格", link: "/zh-TW/components/table" },
+              { text: "Descriptions 描述列表", link: "/zh-TW/components/descriptions" },
+              { text: "Timeline 時間軸", link: "/zh-TW/components/timeline" },
+              { text: "Tree 樹狀", link: "/zh-TW/components/tree" },
               { text: "Progress 進度條", link: "/zh-TW/components/progress" },
             ],
           },
@@ -176,6 +213,7 @@ export default defineConfig({
               { text: "Steps 步驟條", link: "/zh-TW/components/steps" },
               { text: "Tabs 分頁", link: "/zh-TW/components/tabs" },
               { text: "Pagination 分頁器", link: "/zh-TW/components/pagination" },
+              { text: "Menu 選單", link: "/zh-TW/components/menu" },
             ],
           },
           {
@@ -183,10 +221,12 @@ export default defineConfig({
             items: [
               { text: "Alert 警示", link: "/zh-TW/components/alert" },
               { text: "Message 訊息", link: "/zh-TW/components/message" },
+              { text: "Notification 通知", link: "/zh-TW/components/notification" },
               { text: "Spin 載入", link: "/zh-TW/components/spin" },
               { text: "Result 結果", link: "/zh-TW/components/result" },
               { text: "Modal 對話框", link: "/zh-TW/components/modal" },
               { text: "Tooltip 提示", link: "/zh-TW/components/tooltip" },
+              { text: "Popover 彈出框", link: "/zh-TW/components/popover" },
               { text: "Popconfirm 確認浮層", link: "/zh-TW/components/popconfirm" },
               { text: "Drawer 抽屜", link: "/zh-TW/components/drawer" },
             ],

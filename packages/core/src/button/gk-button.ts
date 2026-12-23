@@ -58,6 +58,15 @@ export class GkButton extends LitElement {
     super.disconnectedCallback();
   }
 
+  /** Forward `host.focus()` to the inner button/link so callers can restore focus. */
+  override focus(options?: FocusOptions) {
+    const inner = this.shadowRoot?.querySelector(
+      "[part='base']",
+    ) as HTMLElement | null;
+    if (inner) inner.focus(options);
+    else super.focus(options);
+  }
+
   private handleClick = (event: Event) => {
     if (this.disabled || this.loading) {
       event.preventDefault();
