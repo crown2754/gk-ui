@@ -64,6 +64,9 @@ export default defineConfig({
             text: "Data Entry",
             items: [
               { text: "Date Picker", link: "/components/date-picker" },
+              { text: "Time Picker", link: "/components/time-picker" },
+              { text: "Color Picker", link: "/components/color-picker" },
+              { text: "AutoComplete", link: "/components/auto-complete" },
               { text: "Input", link: "/components/input" },
               { text: "Switch", link: "/components/switch" },
               { text: "Checkbox", link: "/components/checkbox" },
@@ -85,6 +88,8 @@ export default defineConfig({
             text: "Data Display",
             items: [
               { text: "Avatar", link: "/components/avatar" },
+              { text: "Calendar", link: "/components/calendar" },
+              { text: "Image", link: "/components/image" },
               { text: "Card", link: "/components/card" },
               { text: "Tag", link: "/components/tag" },
               { text: "Badge", link: "/components/badge" },
@@ -172,6 +177,9 @@ export default defineConfig({
             text: "資料輸入",
             items: [
               { text: "Date Picker 日期選擇", link: "/zh-TW/components/date-picker" },
+              { text: "Time Picker 時間選擇", link: "/zh-TW/components/time-picker" },
+              { text: "Color Picker 顏色選擇", link: "/zh-TW/components/color-picker" },
+              { text: "AutoComplete 自動完成", link: "/zh-TW/components/auto-complete" },
               { text: "Input 輸入", link: "/zh-TW/components/input" },
               { text: "Switch 開關", link: "/zh-TW/components/switch" },
               { text: "Checkbox 核取方塊", link: "/zh-TW/components/checkbox" },
@@ -193,6 +201,8 @@ export default defineConfig({
             text: "資料展示",
             items: [
               { text: "Avatar 頭像", link: "/zh-TW/components/avatar" },
+              { text: "Calendar 日曆", link: "/zh-TW/components/calendar" },
+              { text: "Image 圖片", link: "/zh-TW/components/image" },
               { text: "Card 卡片", link: "/zh-TW/components/card" },
               { text: "Tag 標籤", link: "/zh-TW/components/tag" },
               { text: "Badge 徽章", link: "/zh-TW/components/badge" },

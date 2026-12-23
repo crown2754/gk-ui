@@ -8,6 +8,11 @@ import "./avatar/gk-avatar-group.js";
 import "./card/gk-card.js";
 import "./input/gk-input.js";
 import "./date-picker/gk-date-picker.js";
+import "./time-picker/gk-time-picker.js";
+import "./color-picker/gk-color-picker.js";
+import "./auto-complete/gk-auto-complete.js";
+import "./calendar/gk-calendar.js";
+import "./image/gk-image.js";
 import "./switch/gk-switch.js";
 import "./checkbox/gk-checkbox.js";
 import "./checkbox/gk-checkbox-group.js";
@@ -97,6 +102,27 @@ export type {
   GkDatePickerStatus,
   GkDatePickerType,
 } from "./date-picker/gk-date-picker.js";
+export { GkTimePicker } from "./time-picker/gk-time-picker.js";
+export type {
+  GkTimePickerFormat,
+  GkTimePickerSize,
+  GkTimePickerStatus,
+} from "./time-picker/gk-time-picker.js";
+export { GkColorPicker } from "./color-picker/gk-color-picker.js";
+export type {
+  GkColorPickerSize,
+  GkColorPickerStatus,
+} from "./color-picker/gk-color-picker.js";
+export { GkAutoComplete } from "./auto-complete/gk-auto-complete.js";
+export type {
+  AutoCompleteOption,
+  GkAutoCompleteSize,
+  GkAutoCompleteStatus,
+} from "./auto-complete/gk-auto-complete.js";
+export { GkCalendar } from "./calendar/gk-calendar.js";
+export type { GkCalendarLocale } from "./calendar/gk-calendar.js";
+export { GkImage } from "./image/gk-image.js";
+export type { GkImageFit } from "./image/gk-image.js";
 export { GkSwitch } from "./switch/gk-switch.js";
 export type { GkSwitchSize } from "./switch/gk-switch.js";
 export { GkCheckbox } from "./checkbox/gk-checkbox.js";
