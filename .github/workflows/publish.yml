@@ -1,0 +1,65 @@
+name: Publish packages
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9.15.0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Install, test, and build
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm test
+          pnpm build
+
+      - name: Check versions
+        id: versions
+        run: |
+          tokens_version="$(node -p "require('./packages/tokens/package.json').version")"
+          core_version="$(node -p "require('./packages/core/package.json').version")"
+          echo "tokens=$tokens_version" >> "$GITHUB_OUTPUT"
+          echo "core=$core_version" >> "$GITHUB_OUTPUT"
+
+          if [[ "${GITHUB_REF_TYPE}" == "tag" ]]; then
+            tag_version="${GITHUB_REF_NAME#v}"
+            if [[ "$tokens_version" != "$tag_version" && "$core_version" != "$tag_version" ]]; then
+              echo "Tag ${GITHUB_REF_NAME} does not match @gk-ui/tokens@${tokens_version} or @gk-ui/core@${core_version}."
+              exit 1
+            fi
+          fi
+
+      - name: Publish @gk-ui/tokens
+        run: |
+          version="${{ steps.versions.outputs.tokens }}"
+          if npm view "@gk-ui/tokens@${version}" version >/dev/null 2>&1; then
+            echo "@gk-ui/tokens@${version} is already published; skipping."
+            exit 0
+          fi
+          npx --yes pnpm@11.29.1 --filter @gk-ui/tokens publish --access public --no-git-checks
+
+      - name: Publish @gk-ui/core
+        run: |
+          version="${{ steps.versions.outputs.core }}"
+          if npm view "@gk-ui/core@${version}" version >/dev/null 2>&1; then
+            echo "@gk-ui/core@${version} is already published; skipping."
+            exit 0
+          fi
+          npx --yes pnpm@11.29.1 --filter @gk-ui/core publish --access public --no-git-checks
