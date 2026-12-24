@@ -48,9 +48,19 @@ import "./form/gk-form.js";
 import "./form/gk-form-item.js";
 import "./textarea/gk-textarea.js";
 import "./divider/gk-divider.js";
+import "./typography/gk-title.js";
+import "./typography/gk-text.js";
+import "./typography/gk-p.js";
 import "./space/gk-space.js";
 import "./grid/gk-row.js";
 import "./grid/gk-col.js";
+import "./layout/gk-layout.js";
+import "./layout/gk-layout-header.js";
+import "./layout/gk-layout-sider.js";
+import "./layout/gk-layout-content.js";
+import "./layout/gk-layout-footer.js";
+import "./affix/gk-affix.js";
+import "./back-top/gk-back-top.js";
 import "./slider/gk-slider.js";
 import "./collapse/gk-collapse-item.js";
 import "./collapse/gk-collapse.js";
@@ -242,6 +252,11 @@ export type {
 } from "./textarea/gk-textarea.js";
 export { GkDivider } from "./divider/gk-divider.js";
 export type { GkDividerDirection } from "./divider/gk-divider.js";
+export { GkTitle } from "./typography/gk-title.js";
+export type { GkTitleLevel } from "./typography/gk-title.js";
+export { GkText } from "./typography/gk-text.js";
+export type { GkTextType } from "./typography/gk-text.js";
+export { GkP } from "./typography/gk-p.js";
 export { GkSpace } from "./space/gk-space.js";
 export type {
   GkSpaceDirection,
@@ -253,6 +268,13 @@ export { GkRow } from "./grid/gk-row.js";
 export type { GkRowJustify, GkRowAlign } from "./grid/gk-row.js";
 export { GkCol } from "./grid/gk-col.js";
 export type { GkColBreakpoint } from "./grid/gk-col.js";
+export { GkLayout } from "./layout/gk-layout.js";
+export { GkLayoutHeader } from "./layout/gk-layout-header.js";
+export { GkLayoutSider } from "./layout/gk-layout-sider.js";
+export { GkLayoutContent } from "./layout/gk-layout-content.js";
+export { GkLayoutFooter } from "./layout/gk-layout-footer.js";
+export { GkAffix } from "./affix/gk-affix.js";
+export { GkBackTop } from "./back-top/gk-back-top.js";
 export { GkSlider, snapToStep } from "./slider/gk-slider.js";
 export type {
   GkSliderSize,

@@ -50,6 +50,7 @@ export default defineConfig({
             text: "General",
             items: [
               { text: "Button", link: "/components/button" },
+              { text: "Typography", link: "/components/typography" },
               { text: "Divider", link: "/components/divider" },
             ],
           },
@@ -58,6 +59,8 @@ export default defineConfig({
             items: [
               { text: "Space", link: "/components/space" },
               { text: "Grid", link: "/components/grid" },
+              { text: "Layout", link: "/components/layout" },
+              { text: "Affix", link: "/components/affix" },
             ],
           },
           {
@@ -111,6 +114,7 @@ export default defineConfig({
               { text: "Tabs", link: "/components/tabs" },
               { text: "Pagination", link: "/components/pagination" },
               { text: "Menu", link: "/components/menu" },
+              { text: "Back Top", link: "/components/back-top" },
             ],
           },
           {
@@ -163,6 +167,7 @@ export default defineConfig({
             text: "通用",
             items: [
               { text: "Button 按鈕", link: "/zh-TW/components/button" },
+              { text: "Typography 文字", link: "/zh-TW/components/typography" },
               { text: "Divider 分隔線", link: "/zh-TW/components/divider" },
             ],
           },
@@ -171,6 +176,8 @@ export default defineConfig({
             items: [
               { text: "Space 間距", link: "/zh-TW/components/space" },
               { text: "Grid 柵格", link: "/zh-TW/components/grid" },
+              { text: "Layout 佈局", link: "/zh-TW/components/layout" },
+              { text: "Affix 固釘", link: "/zh-TW/components/affix" },
             ],
           },
           {
@@ -224,6 +231,7 @@ export default defineConfig({
               { text: "Tabs 分頁", link: "/zh-TW/components/tabs" },
               { text: "Pagination 分頁器", link: "/zh-TW/components/pagination" },
               { text: "Menu 選單", link: "/zh-TW/components/menu" },
+              { text: "Back Top 回到頂部", link: "/zh-TW/components/back-top" },
             ],
           },
           {
