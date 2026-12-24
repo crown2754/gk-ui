@@ -3,6 +3,9 @@ import { css } from "lit";
 export const drawerStyles = css`
   :host {
     display: contents;
+    color-scheme: light;
+    --gk-color-text: var(--gk-color-on-surface, rgb(31, 34, 37));
+    --gk-color-text-muted: var(--gk-color-on-surface-muted, rgb(118, 124, 130));
   }
 
   [part="mask"] {
@@ -92,7 +95,7 @@ export const drawerStyles = css`
     border: 0;
     border-radius: var(--gk-radius-md, 0.5rem);
     background: transparent;
-    color: var(--gk-color-text-muted, rgb(118, 124, 130));
+    color: var(--gk-color-on-surface-muted, rgb(118, 124, 130));
     font-size: 1.15rem;
     line-height: 1;
     display: inline-flex;

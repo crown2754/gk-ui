@@ -35,7 +35,10 @@ export const popconfirmStyles = css`
     margin: 0;
     padding: 12px 14px;
     background: var(--gk-color-surface, #fff);
-    color: var(--gk-color-text, rgb(31, 34, 37));
+    color: var(--gk-color-on-surface, rgb(31, 34, 37));
+    color-scheme: light;
+    --gk-color-text: var(--gk-color-on-surface, rgb(31, 34, 37));
+    --gk-color-text-muted: var(--gk-color-on-surface-muted, rgb(118, 124, 130));
     border: 1px solid var(--gk-color-border, rgb(224, 224, 230));
     border-radius: var(--gk-radius-md, 0.5rem);
     box-shadow: var(--gk-shadow-md, 0 4px 12px rgb(28 25 23 / 0.12));
@@ -136,7 +139,7 @@ export const popconfirmStyles = css`
 
   [part="content"] {
     margin: 0.4rem 0 0;
-    color: var(--gk-color-text-muted, rgb(118, 124, 130));
+    color: var(--gk-color-on-surface-muted, rgb(118, 124, 130));
     font-size: 0.8125rem;
     line-height: 1.45;
   }
@@ -180,7 +183,7 @@ export const popconfirmStyles = css`
   [part="cancel"] {
     background: var(--gk-color-surface, #fff);
     border-color: var(--gk-color-border, rgb(224, 224, 230));
-    color: var(--gk-color-text, rgb(31, 34, 37));
+    color: var(--gk-color-on-surface, rgb(31, 34, 37));
   }
 
   [part="cancel"]:hover {

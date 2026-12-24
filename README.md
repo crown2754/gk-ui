@@ -7,6 +7,10 @@ Brand-forward Web Components (Lit) with design tokens. Vue and Alpine consume th
 - `@gk-ui/tokens` — CSS custom properties
 - `@gk-ui/core` — Lit components (`gk-button`)
 
+## License
+
+MIT. See [LICENSE](./LICENSE).
+
 ## Develop
 
 ```bash

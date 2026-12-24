@@ -13,6 +13,8 @@ describe("gk-popconfirm", () => {
   afterEach(() => {
     document.documentElement.lang = "";
     document.body.style.overflow = "";
+    document.documentElement.style.removeProperty("--gk-color-text");
+    document.documentElement.style.removeProperty("--gk-color-text-muted");
     fixtureCleanup();
   });
 
@@ -175,9 +177,37 @@ describe("gk-popconfirm", () => {
     expect(css).toMatch(/280px/);
     expect(css).toMatch(/height:\s*34px/);
     expect(css).toMatch(/--gk-color-brand/);
+    expect(css).toMatch(/--gk-color-brand-on/);
+    expect(css).toMatch(/--gk-color-on-surface/);
     expect(css).toMatch(/--gk-color-danger/);
     expect(css).toMatch(/--gk-color-focus-ring[^;]*70%/);
     expect(css).toMatch(/translateY\(8px\)/);
     expect(css).toMatch(/#000 40%/);
+  });
+
+  it("keeps title and cancel readable on the light panel when chrome text is light", async () => {
+    document.documentElement.style.setProperty(
+      "--gk-color-text",
+      "rgba(255, 255, 245, 0.92)",
+    );
+    document.documentElement.style.setProperty(
+      "--gk-color-text-muted",
+      "rgba(235, 235, 245, 0.6)",
+    );
+    const el = await fixture<GkPopconfirm>(html`
+      <gk-popconfirm open title="Save this draft?" content="Keep editing later.">
+        <button type="button">Save draft</button>
+      </gk-popconfirm>
+    `);
+    await el.updateComplete;
+    const title = panel(el).querySelector("[part='title']") as HTMLElement;
+    const content = panel(el).querySelector("[part='content']") as HTMLElement;
+    const cancel = panel(el).querySelector("[part='cancel']") as HTMLElement;
+    const ok = panel(el).querySelector("[part='ok']") as HTMLElement;
+    expect(getComputedStyle(panel(el)).color).toBe("rgb(31, 34, 37)");
+    expect(getComputedStyle(title).color).toBe("rgb(31, 34, 37)");
+    expect(getComputedStyle(content).color).toBe("rgb(118, 124, 130)");
+    expect(getComputedStyle(cancel).color).toBe("rgb(31, 34, 37)");
+    expect(getComputedStyle(ok).color).toBe("rgb(31, 34, 37)");
   });
 });

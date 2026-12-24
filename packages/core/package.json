@@ -2,7 +2,17 @@
   "name": "@gk-ui/core",
   "version": "0.0.1",
   "description": "Lit Web Components for gk-ui",
+  "license": "MIT",
   "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/crown2754/gk-ui.git",
+    "directory": "packages/core"
+  },
+  "homepage": "https://github.com/crown2754/gk-ui#readme",
+  "bugs": {
+    "url": "https://github.com/crown2754/gk-ui/issues"
+  },
   "main": "./dist/index.js",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -12,7 +22,10 @@
       "import": "./dist/index.js"
     }
   },
-  "files": ["dist"],
+  "files": ["dist", "LICENSE"],
+  "publishConfig": {
+    "access": "public"
+  },
   "sideEffects": [
     "./dist/index.js",
     "./src/index.ts",
@@ -101,6 +114,7 @@
   ],
   "scripts": {
     "build": "vite build && tsc -p tsconfig.build.json",
+    "prepublishOnly": "corepack pnpm build",
     "test": "vitest run",
     "test:watch": "vitest"
   },

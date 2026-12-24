@@ -1,7 +1,10 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { fixture, fixtureCleanup, html } from "@open-wc/testing";
 import "./gk-drawer.js";
+import "../button/gk-button.js";
 import type { GkDrawer } from "./gk-drawer.js";
+import type { GkButton } from "../button/gk-button.js";
+import { drawerStyles } from "./gk-drawer.styles.js";
 
 function panel(el: GkDrawer) {
   return el.shadowRoot?.querySelector("[part='panel']") as HTMLElement;
@@ -11,6 +14,8 @@ describe("gk-drawer", () => {
   afterEach(() => {
     fixtureCleanup();
     document.body.style.overflow = "";
+    document.documentElement.style.removeProperty("--gk-color-text");
+    document.documentElement.style.removeProperty("--gk-color-text-muted");
   });
 
   it("defaults to a closed right drawer", async () => {
@@ -119,5 +124,32 @@ describe("gk-drawer", () => {
     el.open = false;
     await el.updateComplete;
     expect(document.body.style.overflow).toBe("");
+  });
+
+  it("keeps footer actions readable on the light panel when chrome text is light", async () => {
+    document.documentElement.style.setProperty(
+      "--gk-color-text",
+      "rgba(255, 255, 245, 0.92)",
+    );
+    document.documentElement.style.setProperty(
+      "--gk-color-text-muted",
+      "rgba(235, 235, 245, 0.6)",
+    );
+    const el = await fixture<GkDrawer>(html`
+      <gk-drawer open title="Filters">
+        <p>Body</p>
+        <gk-button slot="footer" variant="secondary">Reset</gk-button>
+      </gk-drawer>
+    `);
+    await el.updateComplete;
+    const reset = el.querySelector("gk-button") as GkButton;
+    await reset.updateComplete;
+    const base = reset.shadowRoot?.querySelector("[part='base']") as HTMLElement;
+    const close = el.shadowRoot?.querySelector("[part='close']") as HTMLElement;
+    expect(getComputedStyle(base).color).toBe("rgb(31, 34, 37)");
+    expect(getComputedStyle(close).color).toBe("rgb(118, 124, 130)");
+    expect(drawerStyles.cssText).toMatch(
+      /--gk-color-text:\s*var\(--gk-color-on-surface/,
+    );
   });
 });

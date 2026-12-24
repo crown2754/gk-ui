@@ -1,12 +1,18 @@
 {
   "name": "gk-ui-monorepo",
   "private": true,
+  "license": "MIT",
   "packageManager": "pnpm@9.15.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/crown2754/gk-ui.git"
+  },
   "scripts": {
     "build": "corepack pnpm -r --filter @gk-ui/tokens --filter @gk-ui/core run build",
     "test": "corepack pnpm --filter @gk-ui/core test",
     "docs:dev": "corepack pnpm --filter @gk-ui/docs dev",
-    "docs:build": "corepack pnpm --filter @gk-ui/docs build"
+    "docs:build": "corepack pnpm --filter @gk-ui/docs build",
+    "publish:packages": "corepack pnpm build && corepack pnpm --filter @gk-ui/tokens publish --access public && corepack pnpm --filter @gk-ui/core publish --access public"
   },
   "engines": {
     "node": ">=20"

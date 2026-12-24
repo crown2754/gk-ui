@@ -75,6 +75,15 @@ export class GkDrawer extends LitElement {
 
   connectedCallback() {
     super.connectedCallback();
+    this.style.setProperty(
+      "--gk-color-text",
+      "var(--gk-color-on-surface, rgb(31, 34, 37))",
+    );
+    this.style.setProperty(
+      "--gk-color-text-muted",
+      "var(--gk-color-on-surface-muted, rgb(118, 124, 130))",
+    );
+    this.style.colorScheme = "light";
     document.addEventListener("keydown", this.onDocKey, true);
   }
 
